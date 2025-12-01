@@ -6,7 +6,7 @@ Since the project was not completed by the time of the interview, the remaining 
 
 ## ✨ Updates / Fixes
 
-- Added UiModels and separated models across different layers to follow a clear architecture.
+- Added UiModels and separated models across different layers to follow a clean architecture.
 
 - Moved server data handling to the appropriate layer (Tabs content, Icons, Price Formatter)
 
