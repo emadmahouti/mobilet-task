@@ -12,7 +12,7 @@ Since the project was not completed by the time of the interview, the remaining 
 
 - Fixed issues related to Ktor. (issue comes from response content-type: text/html; charset=utf-8)
 
-- Refined the domain layer to separate business logic from UI logic.
+- Refined the domain layer to hanle only business logic.
 
 ---
 
