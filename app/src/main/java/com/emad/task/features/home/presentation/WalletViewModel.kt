@@ -1,14 +1,17 @@
 package com.emad.task.features.home.presentation
 
-import androidx.compose.runtime.MutableState
 import androidx.lifecycle.viewModelScope
-import com.emad.core.domain.model.UIState
+import com.emad.core.presentation.model.UIState
 import com.emad.core.presentation.BaseViewModel
 import com.emad.core.presentation.util.catchStateIn
 import com.emad.task.features.home.domain.model.WalletEntity
 import com.emad.task.features.home.domain.useCase.GetWalletUseCase
 import com.emad.task.features.home.presentation.intent.WalletDataState
 import com.emad.task.features.home.presentation.intent.WalletEvent
+import com.emad.task.features.home.presentation.mapper.toUi
+import com.emad.task.features.home.presentation.model.Type
+import com.emad.task.features.home.presentation.model.WalletUiModel
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.combine
@@ -18,19 +21,22 @@ import kotlinx.coroutines.launch
 
 class WalletViewModel(
     private val getWalletUseCase: GetWalletUseCase
-): BaseViewModel() {
+) : BaseViewModel() {
 
     private val uiState: MutableStateFlow<UIState> = MutableStateFlow(UIState.Fetching(true))
-    private val walletItemsFlow = MutableStateFlow<List<WalletEntity>>(emptyList())
+    private val walletItemsFlow = MutableStateFlow<List<WalletUiModel>>(emptyList())
+    private val tabSelectedFlow = MutableStateFlow(Type.CARD)
     private val _state = MutableStateFlow(WalletDataState())
 
     val state = combine(
         _state,
         walletItemsFlow,
-        uiState
-    ) { state, walletItems, uiState ->
+        tabSelectedFlow,
+        uiState,
+    ) { state, walletItems, tabType, uiState ->
         state.copy(
-            walletItems = walletItems,
+            walletItems = filterTabResult(walletItems, tabType),
+            selectedTab = tabType,
             uiState = uiState
         )
     }
@@ -41,14 +47,23 @@ class WalletViewModel(
 
 
     fun onEvent(event: WalletEvent) {
-        when(event) {
+        when (event) {
             WalletEvent.GetWalletItems -> getWallets()
+            is WalletEvent.SelectTab -> selectTab(event.type)
+        }
+    }
+
+    private fun selectTab(type: Type) {
+        viewModelScope.launch(Dispatchers.Main) {
+            tabSelectedFlow.emit(type)
         }
     }
 
     private fun getWallets() {
-        viewModelScope.launch {
-            postValue({getWalletUseCase.invoke()}, walletItemsFlow).catchStateIn(uiState)
+        viewModelScope.launch(Dispatchers.Main) {
+            postValue({ getWalletUseCase.invoke() }, { value ->
+                walletItemsFlow.emit(value.toUi())
+            }).catchStateIn(uiState)
         }
     }
 }

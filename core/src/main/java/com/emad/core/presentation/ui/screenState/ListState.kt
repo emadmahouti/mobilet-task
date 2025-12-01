@@ -12,8 +12,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.unit.dp
-import com.emad.core.domain.model.UIState
+import com.emad.core.presentation.model.UIState
 import com.emad.core.presentation.theme.appColorScheme
 
 @Composable

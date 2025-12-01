@@ -4,9 +4,9 @@ import androidx.lifecycle.ViewModel
 import com.emad.core.data.remote.model.DataHolder
 import com.emad.core.data.remote.util.doOnError
 import com.emad.core.data.remote.util.doOnSuccess
-import com.emad.core.domain.model.ItemsContainer
-import com.emad.core.domain.model.PagerEntity
-import com.emad.core.domain.model.UIState
+import com.emad.core.presentation.model.ItemsContainer
+import com.emad.core.presentation.model.PagerEntity
+import com.emad.core.presentation.model.UIState
 import com.emad.core.presentation.util.Paginator
 import kotlinx.coroutines.channels.ProducerScope
 import kotlinx.coroutines.delay

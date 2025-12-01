@@ -22,12 +22,15 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import androidx.core.graphics.toColorInt
 import com.emad.core.presentation.theme.appColorScheme
+import com.emad.task.features.home.presentation.model.Type
+import com.emad.task.features.home.presentation.model.WalletTabUiModel
+import com.emad.task.features.home.presentation.model.WalletUiModel
 
 @Composable
 fun TabItem(
-    items: List<String>,
-    selectedIndex: Int,
-    onSelectedIndex: (Int) -> Unit
+    items: List<WalletTabUiModel>,
+    selectedIndex: Type,
+    onSelectedIndex: (Type) -> Unit
 ) {
     val color = MaterialTheme.appColorScheme
 
@@ -40,22 +43,22 @@ fun TabItem(
         horizontalArrangement = Arrangement.spacedBy(4.dp)
     ) {
         items.mapIndexed { index, item ->
-            val tabColor = if(selectedIndex == index) Color("#0096EB".toColorInt()) else color.surface
-            val textColor = if(selectedIndex == index) color.surface else Color("#0096EB".toColorInt())
+            val tabColor = if(selectedIndex == item.type) color.primary else color.surface
+            val textColor = if(selectedIndex == item.type) color.surface else color.primary
             key(item) {
                 Box(
                     modifier = Modifier
                         .clip(RoundedCornerShape(4.dp))
                         .background(color = tabColor)
                         .clickable {
-                            onSelectedIndex.invoke(index)
+                            onSelectedIndex.invoke(item.type)
                         }
                         .padding(horizontal = 24.dp, vertical = 3.5.dp)
                     ,
                     contentAlignment = Alignment.Center
                 ) {
                     Text(
-                        text = item,
+                        text = item.title,
                         color = textColor
                     )
                 }
@@ -63,6 +66,7 @@ fun TabItem(
                 if(index != items.size - 1)
                     VerticalDivider(
                         modifier = Modifier
+                            .padding(vertical = 8.dp)
                             .fillMaxHeight()
                             .background(color = Color("#EAEEF9".toColorInt())),
                         thickness = 1.dp

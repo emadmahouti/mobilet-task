@@ -1,4 +1,4 @@
-package com.emad.core.domain.model
+package com.emad.core.presentation.model
 
 import androidx.compose.runtime.Immutable
 

@@ -73,14 +73,14 @@ fun englishTypeFaceScheme() = TypeFaceScheme(
     bodyMedium = TextStyle(
         fontFamily = poppinsFamily,
         fontWeight = FontWeight.Medium,
-        fontSize = 16.sp,
+        fontSize = 14.sp,
         lineHeight = 16.sp,
         letterSpacing = 0.25.sp
     ),
     bodyLarge = TextStyle(
         fontFamily = poppinsFamily,
         fontWeight = FontWeight.Bold,
-        fontSize = 18.sp,
+        fontSize = 14.sp,
         lineHeight = 26.sp,
         letterSpacing = 0.15.sp
     ),

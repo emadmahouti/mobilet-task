@@ -44,7 +44,7 @@ class KtorService(
                 headers { this.appendAll(header()) }
                 url {
                     protocol = URLProtocol.HTTPS
-                    host = "c96edcc4-12bc-4c9e-bc8f-b67eef422a04.mock.pstmn.io"
+                    host = BuildConfig.BaseUrl
 
                 }
             }

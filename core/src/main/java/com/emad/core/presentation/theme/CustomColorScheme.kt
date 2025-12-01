@@ -9,6 +9,7 @@ import androidx.compose.ui.graphics.Color
 data class AppColorScheme(
     val primary: Color = Color.Unspecified,
     val primaryHover: Color = Color.Unspecified,
+    val background: Color = Color.Unspecified,
     val strokePrimary: Color = Color.Unspecified,
     val strokeSecondary: Color = Color.Unspecified,
     val strokeBrandVariant: Color = Color.Unspecified,
@@ -28,8 +29,9 @@ data class AppColorScheme(
 fun lightCustomColorScheme() = AppColorScheme()
 
 fun darkCustomColorScheme() = AppColorScheme(
-    primary = Color(0xFF005235),
+    primary = Color(0xFF0096EB),
     primaryHover = Color(0xFF076544),
+    background = Color(0xFFF7F7F7),
     surface = Color.White,
     surfaceLow =  Color(0xFFE7E7E7),
     strokePrimary = Color(0xFFE7E7E7),

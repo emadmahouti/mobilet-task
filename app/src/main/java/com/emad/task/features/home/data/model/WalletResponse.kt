@@ -15,6 +15,9 @@ data class WalletResponse(
     @SerialName("label")
     val label: String,
 
+    @SerialName("type")
+    val type: String? = null,
+
     @SerialName("balance")
     val balance: Double,
 

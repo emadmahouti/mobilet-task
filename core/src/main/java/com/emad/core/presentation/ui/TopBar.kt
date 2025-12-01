@@ -32,7 +32,7 @@ fun TopBar(
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .background(color.surface)
+            .background(color = color.background)
             .padding(paddingValues = PaddingValues(vertical = 16.dp))
             .then(modifier),
         verticalAlignment = Alignment.CenterVertically,
@@ -45,7 +45,7 @@ fun TopBar(
         Box(
             contentAlignment = Alignment.Center,
             modifier = Modifier
-                .background(color = color.surface)
+                .background(color = color.background)
                 .padding(paddingValues = PaddingValues(horizontal = 4.dp)),
             content = {
                 CompositionLocalProvider(

@@ -1,4 +1,6 @@
 import com.android.build.api.variant.BuildConfigField
+import java.util.Properties
+import kotlin.apply
 
 plugins {
     alias(libs.plugins.android.library)
@@ -6,6 +8,13 @@ plugins {
     alias(libs.plugins.kotlin.compose)
     alias(libs.plugins.kotlin.serialization)
     alias(libs.plugins.devtools.ksp)
+}
+
+val localProperties = Properties().apply {
+    val localFile = rootProject.file("local.properties")
+    if (localFile.exists()) {
+        load(localFile.inputStream())
+    }
 }
 
 android {
@@ -26,10 +35,10 @@ android {
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"
             )
-            buildConfigField("String", "BaseUrl", "\"api.example.app\"")
+            buildConfigField("String", "BaseUrl", "${localProperties["BASE_URL"]}")
         }
         debug {
-            buildConfigField("String", "BaseUrl", "\"api.example.app\"")
+            buildConfigField("String", "BaseUrl", "${localProperties["BASE_URL"]}")
         }
     }
     compileOptions {

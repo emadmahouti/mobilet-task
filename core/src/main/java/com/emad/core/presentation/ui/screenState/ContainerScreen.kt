@@ -8,7 +8,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import com.emad.core.domain.model.UIState
+import com.emad.core.presentation.model.UIState
 import com.emad.core.presentation.theme.appColorScheme
 
 
@@ -55,7 +55,7 @@ fun ContainerScreen(
     noData: @Composable (BoxScope.() -> Unit)? = { NoDataScreen(Modifier) },
     content: @Composable (BoxScope.() -> Unit)? = null,
 ) {
-    Box(modifier = modifier.background(MaterialTheme.appColorScheme.surface)) {
+    Box(modifier = modifier.background(MaterialTheme.appColorScheme.background)) {
         when (state) {
             is UIState.Fetching -> {
                 if (state.isLoading) {

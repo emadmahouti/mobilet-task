@@ -6,6 +6,8 @@ import io.ktor.client.call.body
 import io.ktor.client.plugins.ClientRequestException
 import io.ktor.client.plugins.ResponseException
 import io.ktor.client.statement.HttpResponse
+import io.ktor.client.statement.bodyAsText
+import kotlinx.serialization.json.Json
 import kotlin.coroutines.cancellation.CancellationException
 
 
@@ -14,7 +16,8 @@ suspend inline fun <reified X> safeApiCall(crossinline call: suspend () -> HttpR
     val result = try {
         val response = call.invoke()
         if (response.status.value in 200 until 299) {
-            val body: X = response.body()
+            val response: String = response.bodyAsText()
+            val body = Json.decodeFromString<X>(response)
             body?.let {
                 DataHolder.Success(body, null)
             } ?: run {

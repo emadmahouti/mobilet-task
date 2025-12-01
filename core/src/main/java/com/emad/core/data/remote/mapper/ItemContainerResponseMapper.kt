@@ -1,8 +1,8 @@
 package com.emad.core.data.remote.mapper
 
 import com.emad.core.data.remote.model.ItemContainerResponse
-import com.emad.core.domain.model.ItemsContainer
-import com.emad.core.domain.model.PagerEntity
+import com.emad.core.presentation.model.ItemsContainer
+import com.emad.core.presentation.model.PagerEntity
 
 fun<T, R> ItemContainerResponse<T>.map(block: (T) -> R): ItemsContainer<R> {
     return ItemsContainer(
